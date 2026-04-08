@@ -1,0 +1,50 @@
+<style>
+    .admin-container { background: #111; color: white; height: 100vh; display: flex; }
+    .sidebar { width: 250px; border-right: 1px solid #333; padding: 20px; }
+    .main-panel { flex: 1; padding: 40px; }
+    .product-card { background: #222; padding: 15px; border-radius: 8px; margin-bottom: 10px; display: flex; justify-content: space-between; }
+    .login-overlay { position: fixed; inset: 0; background: #050505; display: flex; align-items: center; justify-content: center; z-index: 2000; }
+</style>
+
+<div id="adminLogin" class="login-overlay">
+    <div class="modal">
+        <h3>NZ ADMIN ACCESS</h3>
+        <input type="text" id="adminUser" placeholder="Username"><br>
+        <input type="password" id="adminPass" placeholder="Password"><br>
+        <button class="btn" onclick="checkAdmin()">LOGIN</button>
+    </div>
+</div>
+
+<div class="admin-container">
+    <div class="sidebar">
+        <h3>DASHBOARD</h3>
+        <p>Manage T-Shirts</p>
+        <p>Manage Track Pants</p>
+        <p>Thrift Inventory</p>
+        <p>Discount Codes</p>
+    </div>
+    <div class="main-panel">
+        <h2>Inventory Overview</h2>
+        <div class="product-card">
+            <span>Vintage Oversized Shirt (Thrift)</span>
+            <span>Stock: 1 | <a href="#" style="color:var(--neon)">Edit</a></span>
+        </div>
+        <div class="product-card">
+            <span>NZ Stealth Trackpants</span>
+            <span>Stock: 45 | <a href="#" style="color:var(--neon)">Edit</a></span>
+        </div>
+    </div>
+</div>
+
+<script>
+    function checkAdmin() {
+        const u = document.getElementById('adminUser').value;
+        const p = document.getElementById('adminPass').value;
+        // Basic logic: Replace with a secure backend (Firebase/Node.js) later
+        if(u === "admin" && p === "nz2026") {
+            document.getElementById('adminLogin').style.display = 'none';
+        } else {
+            alert("Unauthorized Access!");
+        }
+    }
+</script>

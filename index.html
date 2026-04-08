@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NZCLOTHS | Future Fashion</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+    <style>
+        :root { --neon: #00f2ff; --bg: #050505; }
+        body, html { margin: 0; padding: 0; background: var(--bg); color: white; font-family: 'Orbitron', sans-serif; overflow: hidden; }
+        
+        /* The Unlock Overlay */
+        #unlock-screen {
+            position: fixed; inset: 0; background: rgba(5,5,5,0.95);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            z-index: 1000; backdrop-filter: blur(10px);
+        }
+        .modal {
+            background: #111; border: 1px solid var(--neon); padding: 40px;
+            text-align: center; border-radius: 15px; box-shadow: 0 0 30px var(--neon);
+        }
+        input { background: #222; border: 1px solid #444; color: white; padding: 12px; width: 250px; margin-top: 10px; outline: none; }
+        .btn { background: var(--neon); color: black; border: none; padding: 12px 30px; cursor: pointer; font-weight: bold; margin-top: 15px; }
+
+        nav { position: fixed; top: 0; width: 100%; padding: 20px 50px; display: flex; justify-content: space-between; z-index: 10; box-sizing: border-box;}
+        .logo { font-size: 24px; font-weight: 900; letter-spacing: 4px; color: var(--neon); }
+    </style>
+</head>
+<body>
+
+    <div id="unlock-screen">
+        <div class="modal">
+            <h2 style="margin-top:0">WELCOME TO NZCLOTHS</h2>
+            <p>Enter your email to unlock <b>10% OFF</b> and access the collection.</p>
+            <input type="email" id="userEmail" placeholder="Email or Phone"> <br>
+            <button class="btn" onclick="unlockSite()">UNLOCK COLLECTION</button>
+        </div>
+    </div>
+
+    <nav>
+        <div class="logo">NZCLOTHS</div>
+        <div>T-SHIRTS // TRACKPANTS // THRIFT</div>
+    </nav>
+
+    <script>
+        function unlockSite() {
+            const val = document.getElementById('userEmail').value;
+            if(val.length > 5) {
+                document.getElementById('unlock-screen').style.display = 'none';
+                document.body.style.overflow = 'auto';
+                alert("COUPON UNLOCKED: NZ10 - Use at checkout!");
+            } else { alert("Please enter a valid email/phone."); }
+        }
+
+        // --- Basic 3D Scene Setup ---
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.body.appendChild(renderer.domElement);
+
+        // Placeholder 3D shape (Substitute with your T-shirt model)
+        const geometry = new THREE.IcosahedronGeometry(10, 1);
+        const material = new THREE.MeshStandardMaterial({ color: 0x00f2ff, wireframe: true });
+        const mesh = new THREE.Mesh(geometry, material);
+        scene.add(mesh);
+        
+        const light = new THREE.PointLight(0xffffff, 50, 100);
+        light.position.set(10, 10, 10);
+        scene.add(light);
+        camera.position.z = 25;
+
+        function animate() {
+            requestAnimationFrame(animate);
+            mesh.rotation.y += 0.01;
+            renderer.render(scene, camera);
+        }
+        animate();
+    </script>
+</body>
+</html>
